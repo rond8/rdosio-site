@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDOS | Indie Mobile Apps & Games</title>
+<meta name="description" content="Indie Mobile Apps & Games built in Lipa City, Batangas.">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:title" content="RDOS | Indie Mobile Apps & Games">
+<meta property="og:description" content="Indie Mobile Apps & Games built in Lipa City, Batangas.">
+<link rel="canonical" href="https://rdosio.shop/">
+<meta property="og:url" content="https://rdosio.shop/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">RDOS<span>.</span></a>
+    <div class="links"><a href="#apps">Apps &amp; Games</a><a href="#sponsor">Advertise</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>RDOS<span>.</span></h1>
+    <p>Indie Mobile Apps &amp; Games built in Lipa City, Batangas</p>
+    <div class="actions">
+      <a class="btn primary" href="#apps">Explore Apps</a>
+      <a class="btn" href="#sponsor">Sponsor / Advertise With Us</a>
+    </div>
+    <div class="dock"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="apps">
+    <div class="wrap">
+      <h2>Our Apps &amp; Games</h2>
+
+      <div class="grid">
+        <a class="card" style="--c:#b47cff" href="crush-counter.html">
+          <span class="icon" aria-hidden="true"><img src="assets/icons/crush-counter.png" alt="" width="58" height="58"></span>
+          <span class="tag">Social · Community</span>
+          <h3>Crush Counter</h3>
+          <p>A gamified community for anime lovers, gamers, movie fans, and artists.</p>
+          <span class="get">View app <b aria-hidden="true">→</b></span>
+        </a>
+
+        <a class="card" style="--c:#ff5a5f" href="missing-sound.html">
+          <span class="icon bare" aria-hidden="true"><img src="assets/icons/missing-sound.png" alt="" width="58" height="58"></span>
+          <span class="tag">Social · Music</span>
+          <h3>Missing Sound</h3>
+          <p>Find local musicians and bandmates, and post gig or band audition listings.</p>
+          <span class="get">View app <b aria-hidden="true">→</b></span>
+        </a>
+
+        <a class="card" style="--c:#5aa9ff" href="imando-war.html">
+          <span class="icon bare" aria-hidden="true"><img src="assets/icons/imando-war.png" alt="" width="58" height="58"></span>
+          <span class="tag">Trading Card Game</span>
+          <h3>IMANDO WAR</h3>
+          <p>Anime-style card battles with Philippine-inspired deities, offline or online.</p>
+          <span class="get">View app <b aria-hidden="true">→</b></span>
+        </a>
+      </div>
+
+      <div class="center">
+        <a class="btn" href="https://play.google.com/store/apps/developer?id=Rd+osio" target="_blank" rel="noopener">See all on Google Play ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsor">
+    <div class="wrap">
+      <div class="sponsor-box">
+        <div>
+          <h2>Sponsor / Advertise With Us</h2>
+          <p class="lead">Own a local business or make something indie? Put your banner inside our apps and support an independent studio from Lipa while you're at it.</p>
+          <ul class="perks">
+            <li>One banner, running across all 3 RDOS apps</li>
+            <li>Made for local businesses and indie creators</li>
+            <li>You deal directly with the developer</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <small>Banner ads starting at</small>
+          <span class="price">₱150–₱300</span>
+          <small>per month</small>
+          <div class="actions">
+            <a class="btn primary" href="mailto:rdostudio2026@gmail.com?subject=RDOS%20banner%20ad%20inquiry">Email Us</a>
+            <a class="btn" href="https://www.tiktok.com/@rd_osio" target="_blank" rel="noopener">DM @rd_osio on TikTok</a>
+          </div>
+          <button class="copy" type="button" data-email="rdostudio2026@gmail.com" aria-live="polite">Copy rdostudio2026@gmail.com</button>
+        </div>
+      </div>
+      <form class="inquiry" id="inquiry" action="contact.php" method="post">
+        <h3>Send an inquiry</h3>
+        <p>Tell us what you want to promote and we'll reply by email.</p>
+        <div class="fields">
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Business or project<input name="business" autocomplete="organization" maxlength="120" required></label>
+          <label class="wide">Your email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+          <label class="wide">What would you like to promote?<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Send inquiry</button>
+        <div class="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 RDOS. Built independently in Lipa City, Batangas.</div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

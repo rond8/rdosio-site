@@ -8,14 +8,12 @@
 <meta name="theme-color" content="#0a0b0f">
 <meta property="og:title" content="RDOS | Indie Mobile Apps & Games">
 <meta property="og:description" content="Indie Mobile Apps & Games built in Lipa City, Batangas.">
-<link rel="canonical" href="https://rdosio.shop/">
-<meta property="og:url" content="https://rdosio.shop/">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +44,7 @@
 
       <div class="grid">
         <a class="card" style="--c:#b47cff" href="crush-counter.html">
-          <span class="icon" aria-hidden="true"><img src="assets/icons/crush-counter.png" alt="" width="58" height="58"></span>
+          <span class="icon" aria-hidden="true"><img src="crush-counter.png" alt="" width="58" height="58"></span>
           <span class="tag">Social · Community</span>
           <h3>Crush Counter</h3>
           <p>A gamified community for anime lovers, gamers, movie fans, and artists.</p>
@@ -54,7 +52,7 @@
         </a>
 
         <a class="card" style="--c:#ff5a5f" href="missing-sound.html">
-          <span class="icon bare" aria-hidden="true"><img src="assets/icons/missing-sound.png" alt="" width="58" height="58"></span>
+          <span class="icon bare" aria-hidden="true"><img src="missing-sound.png" alt="" width="58" height="58"></span>
           <span class="tag">Social · Music</span>
           <h3>Missing Sound</h3>
           <p>Find local musicians and bandmates, and post gig or band audition listings.</p>
@@ -62,7 +60,7 @@
         </a>
 
         <a class="card" style="--c:#5aa9ff" href="imando-war.html">
-          <span class="icon bare" aria-hidden="true"><img src="assets/icons/imando-war.png" alt="" width="58" height="58"></span>
+          <span class="icon bare" aria-hidden="true"><img src="imando-war.png" alt="" width="58" height="58"></span>
           <span class="tag">Trading Card Game</span>
           <h3>IMANDO WAR</h3>
           <p>Anime-style card battles with Philippine-inspired deities, offline or online.</p>
@@ -100,17 +98,15 @@
           <button class="copy" type="button" data-email="rdostudio2026@gmail.com" aria-live="polite">Copy rdostudio2026@gmail.com</button>
         </div>
       </div>
-      <form class="inquiry" id="inquiry" action="contact.php" method="post">
+      <form class="inquiry" id="inquiry">
         <h3>Send an inquiry</h3>
-        <p>Tell us what you want to promote and we'll reply by email.</p>
+        <p>Fill this in and your email app opens with the message ready to send.</p>
         <div class="fields">
-          <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
-          <label>Business or project<input name="business" autocomplete="organization" maxlength="120" required></label>
-          <label class="wide">Your email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
-          <label class="wide">What would you like to promote?<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Business or project<input name="business" autocomplete="organization" required></label>
+          <label class="wide">What would you like to promote?<textarea name="message" rows="4" required></textarea></label>
         </div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn primary" type="submit">Send inquiry</button>
+        <button class="btn primary" type="submit">Write my email</button>
         <div class="status" role="status"></div>
       </form>
     </div>
@@ -121,6 +117,6 @@
   <div class="wrap">© 2026 RDOS. Built independently in Lipa City, Batangas.</div>
 </footer>
 
-<script src="assets/main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

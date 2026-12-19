@@ -1,11 +1,13 @@
 
   // Hero icon dock, reusing the card icons
   document.querySelectorAll('.card').forEach(card => {
-    const link = document.createElement('a');
-    link.href = card.href;
-    link.setAttribute('aria-label', card.querySelector('h3').textContent);
-    link.append(card.querySelector('.icon').cloneNode(true));
-    document.querySelector('.dock').append(link);
+    if (card.href) {
+      const link = document.createElement('a');
+      link.href = card.href;
+      link.setAttribute('aria-label', card.querySelector('h3').textContent);
+      link.append(card.querySelector('.icon').cloneNode(true));
+      document.querySelector('.dock').append(link);
+    }
 
     // Glow follows the pointer
     card.addEventListener('pointermove', e => {

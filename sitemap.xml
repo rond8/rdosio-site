@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rdosio.shop/</loc></url>
-  <url><loc>https://rdosio.shop/crush-counter.html</loc></url>
-  <url><loc>https://rdosio.shop/missing-sound.html</loc></url>
-  <url><loc>https://rdosio.shop/imando-war.html</loc></url>
+  <url><loc>https://rdosio.shop/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/about/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/contact/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/privacy/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/crush-counter.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/missing-sound.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://rdosio.shop/imando-war.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

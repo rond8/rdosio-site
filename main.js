@@ -1,7 +1,7 @@
 
   // Hero icon dock, reusing the card icons
   document.querySelectorAll('.card').forEach(card => {
-    if (card.href) {
+    if (card.href && card.querySelector('.icon')) {
       const link = document.createElement('a');
       link.href = card.href;
       link.setAttribute('aria-label', card.querySelector('h3').textContent);

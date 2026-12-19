@@ -3,143 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Developer Links | RDOS</title>
-<meta name="description" content="Useful developer links grouped by task, picked for indie mobile app and game makers.">
-<style>
-  :root { --bg:#0a0b0f; --surface:#12141b; --line:#252936; --text:#eef0f6; --muted:#9aa1b4; --accent:#b7ff4a; color-scheme:dark; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font:1rem/1.55 system-ui,-apple-system,sans-serif; }
-  .wrap { width:min(1080px,100% - 32px); margin-inline:auto; }
-  header { padding:48px 0 20px; }
-  header a { color:var(--accent); text-decoration:none; font-weight:700; }
-  h1 { font-size:clamp(2.2rem,8vw,3.6rem); line-height:1.1; letter-spacing:-.03em; margin:12px 0; }
-  header p { color:var(--muted); }
-  .bar { position:sticky; top:0; background:var(--bg); padding:12px 0; border-bottom:1px solid var(--line); z-index:2; }
-  input { width:100%; padding:14px 16px; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:12px; }
-  input:focus { outline:2px solid var(--accent); }
-  main { padding:8px 0 56px; }
-  h2 { font-size:1.35rem; margin:36px 0 14px; }
-  ul { list-style:none; display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); }
-  li a { display:block; height:100%; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; transition:border-color .2s, transform .2s; }
-  li a:hover, li a:focus-visible { border-color:var(--accent); transform:translateY(-2px); }
-  li span { display:block; color:var(--muted); font-size:.9rem; }
-  #none { margin-top:32px; color:var(--muted); }
-  [hidden] { display:none !important; }
-  footer { border-top:1px solid var(--line); padding:24px 0; text-align:center; color:var(--muted); font-size:.9rem; }
-</style>
+<title>Developer Links for Indie App and Game Makers | RD Osio Apps</title>
+<meta name="description" content="Free developer links grouped by task: publishing, backend, hosting, design, testing and learning to code, picked for independent app and game makers.">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="canonical" href="https://rdosio.shop/dev-links.html">
+<meta property="og:title" content="Developer Links for Indie App and Game Makers | RD Osio Apps">
+<meta property="og:description" content="Free developer links grouped by task: publishing, backend, hosting, design, testing and learning to code, picked for independent app and game makers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rdosio.shop/dev-links.html">
+<meta property="og:image" content="https://rdosio.shop/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1641709938311639" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="wrap">
-  <a href="index.html">← RDOS</a>
-  <h1>Developer Links</h1>
-  <p>Handy tools grouped by task, for indie app and game makers.</p>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/">RD Osio<span>.</span></a>
+    <div class="links"><a class="apps" href="/#apps">Apps</a><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a class="adv" href="/advertise/">Advertise</a><a class="priv" href="/privacy/">Privacy</a></div>
+  </div>
+</nav>
+
+<header class="hero page doc">
+  <div class="wrap">
+    <h1>Developer links</h1>
+    <p>Free developer links grouped by task: publishing, backend, hosting, design, testing and learning to code, picked for independent app and game makers.</p>
+  </div>
 </header>
-<div class="bar"><div class="wrap"><input id="q" type="search" placeholder="Search: courses, icons, hosting…" aria-label="Search links"></div></div>
-<main class="wrap" id="list"><noscript>Turn on JavaScript to see the links.</noscript></main>
-<p class="wrap" id="none" hidden>No links match that search.</p>
-<footer>© 2026 RDOS. Built independently in Lipa City, Batangas.</footer>
-<script>
-// Add a link: put "Name | URL | What it's for" under a category
-const data = {
-'Publish and earn':[
-'Google Play Console|https://play.google.com/console|Release and manage Android apps',
-'App Store Connect|https://appstoreconnect.apple.com|Release iOS apps',
-'itch.io|https://itch.io|Publish indie games',
-'Google AdMob|https://admob.google.com|Ads inside mobile apps',
-'RevenueCat|https://www.revenuecat.com|In-app purchases and subscriptions',
-'Play policy center|https://play.google/developer-content-policy/|Rules your app must follow'],
-'Mobile and game development':[
-'Android Developers|https://developer.android.com|Android docs and Android Studio',
-'Flutter|https://flutter.dev|One codebase for Android and iOS',
-'React Native|https://reactnative.dev|Mobile apps with JavaScript',
-'Expo|https://expo.dev|Build and ship React Native apps',
-'Godot|https://godotengine.org|Free open-source game engine',
-'Unity|https://unity.com|2D and 3D game engine'],
-'Docs and reference':[
-'MDN Web Docs|https://developer.mozilla.org|HTML, CSS and JavaScript reference',
-'Kotlin docs|https://kotlinlang.org/docs/home.html|Kotlin language guide',
-'freeCodeCamp|https://www.freecodecamp.org|Free coding courses',
-'roadmap.sh|https://roadmap.sh|Learning paths by role',
-'Stack Overflow|https://stackoverflow.com|Questions and answers',
-'DevDocs|https://devdocs.io|Many docs in one search'],
-'Learn to code':[
-'CS50|https://cs50.harvard.edu|Free computer science courses from Harvard',
-'The Odin Project|https://www.theodinproject.com|Free full-stack web course',
-'web.dev Learn|https://web.dev/learn|Free web development courses',
-'Android courses|https://developer.android.com/courses|Official Kotlin and Compose lessons',
-'Flutter learning|https://docs.flutter.dev/get-started|First steps with Flutter',
-'Godot getting started|https://docs.godotengine.org/en/stable/getting_started/introduction/index.html|Official beginner guide',
-'Unity Learn|https://learn.unity.com|Game development tutorials',
-'W3Schools|https://www.w3schools.com|Short examples you can try',
-'Exercism|https://exercism.org|Coding practice with mentoring',
-'Learn Git Branching|https://learngitbranching.js.org|Practice Git visually',
-'SQLBolt|https://sqlbolt.com|Interactive SQL lessons',
-'MIT OpenCourseWare|https://ocw.mit.edu|Free university course materials'],
-'Backend and database':[
-'Firebase|https://firebase.google.com|Auth, database, notifications',
-'Supabase|https://supabase.com|Postgres database and auth',
-'Appwrite|https://appwrite.io|Open-source backend',
-'MongoDB Atlas|https://www.mongodb.com/atlas|Hosted document database'],
-'Hosting and domains':[
-'GitHub Pages|https://pages.github.com|Free static sites',
-'Netlify|https://www.netlify.com|Deploy sites and forms',
-'Vercel|https://vercel.com|Deploy web apps',
-'Cloudflare|https://www.cloudflare.com|DNS, CDN and Pages',
-'Hostinger|https://www.hostinger.com|Domains and web hosting'],
-'Design and UI':[
-'Figma|https://www.figma.com|Design screens and prototypes',
-'Material Design|https://m3.material.io|Android design guidelines',
-'Coolors|https://coolors.co|Color palette generator',
-'WebAIM contrast checker|https://webaim.org/resources/contrastchecker/|Check text readability',
-'Google Fonts|https://fonts.google.com|Free fonts'],
-'Icons, art and sound':[
-'Lucide|https://lucide.dev|Clean open-source icons',
-'Material Symbols|https://fonts.google.com/icons|Google icon set',
-'Kenney|https://kenney.nl|Free game assets',
-'OpenGameArt|https://opengameart.org|Game art, check each license',
-'Freesound|https://freesound.org|Sound effects, check each license',
-'Squoosh|https://squoosh.app|Compress images'],
-'Code and testing':[
-'GitHub|https://github.com|Code hosting',
-'Postman|https://www.postman.com|Test APIs',
-'regex101|https://regex101.com|Build and test regular expressions',
-'Can I use|https://caniuse.com|Browser feature support',
-'PageSpeed Insights|https://pagespeed.web.dev|Check site speed',
-'BrowserStack|https://www.browserstack.com|Test on real devices'],
-'Analytics and crashes':[
-'Google Analytics|https://analytics.google.com|Usage statistics',
-'Firebase Crashlytics|https://firebase.google.com/products/crashlytics|Crash reports',
-'Sentry|https://sentry.io|Error tracking',
-'Google Search Console|https://search.google.com/search-console|How your site shows in Google'],
-'Launch and legal':[
-'Product Hunt|https://www.producthunt.com|Announce new products',
-'Canva|https://www.canva.com|Promo graphics and store banners',
-'Choose a License|https://choosealicense.com|Pick an open-source license',
-'National Privacy Commission|https://privacy.gov.ph|Philippine data privacy rules']
-};
 
-const list = document.querySelector('#list');
-for (const [title, rows] of Object.entries(data)) {
-  const section = document.createElement('section');
-  section.innerHTML = `<h2>${title}</h2><ul></ul>`;
-  for (const row of rows) {
-    const [name, url, use] = row.split('|');
-    const li = document.createElement('li');
-    li.dataset.text = `${title} ${name} ${use}`.toLowerCase();
-    li.innerHTML = `<a href="${url}" target="_blank" rel="noopener"><strong>${name}</strong><span>${use}</span></a>`;
-    section.lastChild.append(li);
-  }
-  list.append(section);
-}
+<main id="main">
+  <section class="prose">
+    <div class="wrap narrow">
+      <p>These are the 64 tools, docs and courses I actually use or recommend when building apps like Crush Counter and Missing Sound. Everything here is free to start with, and each link opens the official site. For step-by-step help, see the <a href="/guides/">guides</a>, especially <a href="/guides/publish-your-first-android-app/">publishing your first Android app</a>.</p>
+      <input id="q" class="search" type="search" placeholder="Search: courses, icons, hosting" aria-label="Search links">
+      <section><h2>Publish and earn</h2><ul class="links-list"><li data-text="publish and earn google play console release and manage android apps"><a href="https://play.google.com/console" target="_blank" rel="noopener"><strong>Google Play Console</strong><span>Release and manage Android apps</span></a></li><li data-text="publish and earn app store connect release ios apps"><a href="https://appstoreconnect.apple.com" target="_blank" rel="noopener"><strong>App Store Connect</strong><span>Release iOS apps</span></a></li><li data-text="publish and earn itch.io publish indie games"><a href="https://itch.io" target="_blank" rel="noopener"><strong>itch.io</strong><span>Publish indie games</span></a></li><li data-text="publish and earn google admob ads inside mobile apps"><a href="https://admob.google.com" target="_blank" rel="noopener"><strong>Google AdMob</strong><span>Ads inside mobile apps</span></a></li><li data-text="publish and earn revenuecat in-app purchases and subscriptions"><a href="https://www.revenuecat.com" target="_blank" rel="noopener"><strong>RevenueCat</strong><span>In-app purchases and subscriptions</span></a></li><li data-text="publish and earn play policy center rules your app must follow"><a href="https://play.google/developer-content-policy/" target="_blank" rel="noopener"><strong>Play policy center</strong><span>Rules your app must follow</span></a></li></ul></section>
+      <section><h2>Mobile and game development</h2><ul class="links-list"><li data-text="mobile and game development android developers android docs and android studio"><a href="https://developer.android.com" target="_blank" rel="noopener"><strong>Android Developers</strong><span>Android docs and Android Studio</span></a></li><li data-text="mobile and game development flutter one codebase for android and ios"><a href="https://flutter.dev" target="_blank" rel="noopener"><strong>Flutter</strong><span>One codebase for Android and iOS</span></a></li><li data-text="mobile and game development react native mobile apps with javascript"><a href="https://reactnative.dev" target="_blank" rel="noopener"><strong>React Native</strong><span>Mobile apps with JavaScript</span></a></li><li data-text="mobile and game development expo build and ship react native apps"><a href="https://expo.dev" target="_blank" rel="noopener"><strong>Expo</strong><span>Build and ship React Native apps</span></a></li><li data-text="mobile and game development godot free open-source game engine"><a href="https://godotengine.org" target="_blank" rel="noopener"><strong>Godot</strong><span>Free open-source game engine</span></a></li><li data-text="mobile and game development unity 2d and 3d game engine"><a href="https://unity.com" target="_blank" rel="noopener"><strong>Unity</strong><span>2D and 3D game engine</span></a></li></ul></section>
+      <section><h2>Docs and reference</h2><ul class="links-list"><li data-text="docs and reference mdn web docs html, css and javascript reference"><a href="https://developer.mozilla.org" target="_blank" rel="noopener"><strong>MDN Web Docs</strong><span>HTML, CSS and JavaScript reference</span></a></li><li data-text="docs and reference kotlin docs kotlin language guide"><a href="https://kotlinlang.org/docs/home.html" target="_blank" rel="noopener"><strong>Kotlin docs</strong><span>Kotlin language guide</span></a></li><li data-text="docs and reference freecodecamp free coding courses"><a href="https://www.freecodecamp.org" target="_blank" rel="noopener"><strong>freeCodeCamp</strong><span>Free coding courses</span></a></li><li data-text="docs and reference roadmap.sh learning paths by role"><a href="https://roadmap.sh" target="_blank" rel="noopener"><strong>roadmap.sh</strong><span>Learning paths by role</span></a></li><li data-text="docs and reference stack overflow questions and answers"><a href="https://stackoverflow.com" target="_blank" rel="noopener"><strong>Stack Overflow</strong><span>Questions and answers</span></a></li><li data-text="docs and reference devdocs many docs in one search"><a href="https://devdocs.io" target="_blank" rel="noopener"><strong>DevDocs</strong><span>Many docs in one search</span></a></li></ul></section>
+      <section><h2>Learn to code</h2><ul class="links-list"><li data-text="learn to code cs50 free computer science courses from harvard"><a href="https://cs50.harvard.edu" target="_blank" rel="noopener"><strong>CS50</strong><span>Free computer science courses from Harvard</span></a></li><li data-text="learn to code the odin project free full-stack web course"><a href="https://www.theodinproject.com" target="_blank" rel="noopener"><strong>The Odin Project</strong><span>Free full-stack web course</span></a></li><li data-text="learn to code web.dev learn free web development courses"><a href="https://web.dev/learn" target="_blank" rel="noopener"><strong>web.dev Learn</strong><span>Free web development courses</span></a></li><li data-text="learn to code android courses official kotlin and compose lessons"><a href="https://developer.android.com/courses" target="_blank" rel="noopener"><strong>Android courses</strong><span>Official Kotlin and Compose lessons</span></a></li><li data-text="learn to code flutter learning first steps with flutter"><a href="https://docs.flutter.dev/get-started" target="_blank" rel="noopener"><strong>Flutter learning</strong><span>First steps with Flutter</span></a></li><li data-text="learn to code godot getting started official beginner guide"><a href="https://docs.godotengine.org/en/stable/getting_started/introduction/index.html" target="_blank" rel="noopener"><strong>Godot getting started</strong><span>Official beginner guide</span></a></li><li data-text="learn to code unity learn game development tutorials"><a href="https://learn.unity.com" target="_blank" rel="noopener"><strong>Unity Learn</strong><span>Game development tutorials</span></a></li><li data-text="learn to code w3schools short examples you can try"><a href="https://www.w3schools.com" target="_blank" rel="noopener"><strong>W3Schools</strong><span>Short examples you can try</span></a></li><li data-text="learn to code exercism coding practice with mentoring"><a href="https://exercism.org" target="_blank" rel="noopener"><strong>Exercism</strong><span>Coding practice with mentoring</span></a></li><li data-text="learn to code learn git branching practice git visually"><a href="https://learngitbranching.js.org" target="_blank" rel="noopener"><strong>Learn Git Branching</strong><span>Practice Git visually</span></a></li><li data-text="learn to code sqlbolt interactive sql lessons"><a href="https://sqlbolt.com" target="_blank" rel="noopener"><strong>SQLBolt</strong><span>Interactive SQL lessons</span></a></li><li data-text="learn to code mit opencourseware free university course materials"><a href="https://ocw.mit.edu" target="_blank" rel="noopener"><strong>MIT OpenCourseWare</strong><span>Free university course materials</span></a></li></ul></section>
+      <section><h2>Backend and database</h2><ul class="links-list"><li data-text="backend and database firebase auth, database, notifications"><a href="https://firebase.google.com" target="_blank" rel="noopener"><strong>Firebase</strong><span>Auth, database, notifications</span></a></li><li data-text="backend and database supabase postgres database and auth"><a href="https://supabase.com" target="_blank" rel="noopener"><strong>Supabase</strong><span>Postgres database and auth</span></a></li><li data-text="backend and database appwrite open-source backend"><a href="https://appwrite.io" target="_blank" rel="noopener"><strong>Appwrite</strong><span>Open-source backend</span></a></li><li data-text="backend and database mongodb atlas hosted document database"><a href="https://www.mongodb.com/atlas" target="_blank" rel="noopener"><strong>MongoDB Atlas</strong><span>Hosted document database</span></a></li></ul></section>
+      <section><h2>Hosting and domains</h2><ul class="links-list"><li data-text="hosting and domains github pages free static sites"><a href="https://pages.github.com" target="_blank" rel="noopener"><strong>GitHub Pages</strong><span>Free static sites</span></a></li><li data-text="hosting and domains netlify deploy sites and forms"><a href="https://www.netlify.com" target="_blank" rel="noopener"><strong>Netlify</strong><span>Deploy sites and forms</span></a></li><li data-text="hosting and domains vercel deploy web apps"><a href="https://vercel.com" target="_blank" rel="noopener"><strong>Vercel</strong><span>Deploy web apps</span></a></li><li data-text="hosting and domains cloudflare dns, cdn and pages"><a href="https://www.cloudflare.com" target="_blank" rel="noopener"><strong>Cloudflare</strong><span>DNS, CDN and Pages</span></a></li><li data-text="hosting and domains hostinger domains and web hosting"><a href="https://www.hostinger.com" target="_blank" rel="noopener"><strong>Hostinger</strong><span>Domains and web hosting</span></a></li></ul></section>
+      <section><h2>Design and UI</h2><ul class="links-list"><li data-text="design and ui figma design screens and prototypes"><a href="https://www.figma.com" target="_blank" rel="noopener"><strong>Figma</strong><span>Design screens and prototypes</span></a></li><li data-text="design and ui material design android design guidelines"><a href="https://m3.material.io" target="_blank" rel="noopener"><strong>Material Design</strong><span>Android design guidelines</span></a></li><li data-text="design and ui coolors color palette generator"><a href="https://coolors.co" target="_blank" rel="noopener"><strong>Coolors</strong><span>Color palette generator</span></a></li><li data-text="design and ui webaim contrast checker check text readability"><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener"><strong>WebAIM contrast checker</strong><span>Check text readability</span></a></li><li data-text="design and ui google fonts free fonts"><a href="https://fonts.google.com" target="_blank" rel="noopener"><strong>Google Fonts</strong><span>Free fonts</span></a></li></ul></section>
+      <section><h2>Icons, art and sound</h2><ul class="links-list"><li data-text="icons, art and sound lucide clean open-source icons"><a href="https://lucide.dev" target="_blank" rel="noopener"><strong>Lucide</strong><span>Clean open-source icons</span></a></li><li data-text="icons, art and sound material symbols google icon set"><a href="https://fonts.google.com/icons" target="_blank" rel="noopener"><strong>Material Symbols</strong><span>Google icon set</span></a></li><li data-text="icons, art and sound kenney free game assets"><a href="https://kenney.nl" target="_blank" rel="noopener"><strong>Kenney</strong><span>Free game assets</span></a></li><li data-text="icons, art and sound opengameart game art, check each license"><a href="https://opengameart.org" target="_blank" rel="noopener"><strong>OpenGameArt</strong><span>Game art, check each license</span></a></li><li data-text="icons, art and sound freesound sound effects, check each license"><a href="https://freesound.org" target="_blank" rel="noopener"><strong>Freesound</strong><span>Sound effects, check each license</span></a></li><li data-text="icons, art and sound squoosh compress images"><a href="https://squoosh.app" target="_blank" rel="noopener"><strong>Squoosh</strong><span>Compress images</span></a></li></ul></section>
+      <section><h2>Code and testing</h2><ul class="links-list"><li data-text="code and testing github code hosting"><a href="https://github.com" target="_blank" rel="noopener"><strong>GitHub</strong><span>Code hosting</span></a></li><li data-text="code and testing postman test apis"><a href="https://www.postman.com" target="_blank" rel="noopener"><strong>Postman</strong><span>Test APIs</span></a></li><li data-text="code and testing regex101 build and test regular expressions"><a href="https://regex101.com" target="_blank" rel="noopener"><strong>regex101</strong><span>Build and test regular expressions</span></a></li><li data-text="code and testing can i use browser feature support"><a href="https://caniuse.com" target="_blank" rel="noopener"><strong>Can I use</strong><span>Browser feature support</span></a></li><li data-text="code and testing pagespeed insights check site speed"><a href="https://pagespeed.web.dev" target="_blank" rel="noopener"><strong>PageSpeed Insights</strong><span>Check site speed</span></a></li><li data-text="code and testing browserstack test on real devices"><a href="https://www.browserstack.com" target="_blank" rel="noopener"><strong>BrowserStack</strong><span>Test on real devices</span></a></li></ul></section>
+      <section><h2>Analytics and crashes</h2><ul class="links-list"><li data-text="analytics and crashes google analytics usage statistics"><a href="https://analytics.google.com" target="_blank" rel="noopener"><strong>Google Analytics</strong><span>Usage statistics</span></a></li><li data-text="analytics and crashes firebase crashlytics crash reports"><a href="https://firebase.google.com/products/crashlytics" target="_blank" rel="noopener"><strong>Firebase Crashlytics</strong><span>Crash reports</span></a></li><li data-text="analytics and crashes sentry error tracking"><a href="https://sentry.io" target="_blank" rel="noopener"><strong>Sentry</strong><span>Error tracking</span></a></li><li data-text="analytics and crashes google search console how your site shows in google"><a href="https://search.google.com/search-console" target="_blank" rel="noopener"><strong>Google Search Console</strong><span>How your site shows in Google</span></a></li></ul></section>
+      <section><h2>Launch and legal</h2><ul class="links-list"><li data-text="launch and legal product hunt announce new products"><a href="https://www.producthunt.com" target="_blank" rel="noopener"><strong>Product Hunt</strong><span>Announce new products</span></a></li><li data-text="launch and legal canva promo graphics and store banners"><a href="https://www.canva.com" target="_blank" rel="noopener"><strong>Canva</strong><span>Promo graphics and store banners</span></a></li><li data-text="launch and legal choose a license pick an open-source license"><a href="https://choosealicense.com" target="_blank" rel="noopener"><strong>Choose a License</strong><span>Pick an open-source license</span></a></li><li data-text="launch and legal national privacy commission philippine data privacy rules"><a href="https://privacy.gov.ph" target="_blank" rel="noopener"><strong>National Privacy Commission</strong><span>Philippine data privacy rules</span></a></li></ul></section>
+      <p id="none" hidden>No links match that search.</p>
+    </div>
+  </section>
+</main>
+</main>
 
-document.querySelector('#q').addEventListener('input', e => {
-  const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
-  list.querySelectorAll('li').forEach(li => li.hidden = !words.every(w => li.dataset.text.includes(w)));
-  list.querySelectorAll('section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
-  document.querySelector('#none').hidden = !!list.querySelector('li:not([hidden])');
-});
-</script>
+<footer>
+  <div class="wrap">
+    <nav class="foot" aria-label="Footer"><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/advertise/">Advertise</a><a href="/privacy/">Privacy Policy</a><a href="/dev-links.html">Dev Links</a><a href="https://apps.rdosio.shop/articles.html">Articles</a></nav>
+    <p>© 2026 RD Osio Apps. Built independently in Lipa City, Batangas, Philippines.</p>
+  </div>
+</footer>
+<script src="/main.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6e865a7d91ad4cf9986dc4b73dcf7799"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+const q=document.querySelector('#q');
+q.addEventListener('input',()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+document.querySelectorAll('.links-list li').forEach(li=>li.hidden=!w.every(x=>li.dataset.text.includes(x)));
+document.querySelectorAll('.prose section').forEach(s=>s.hidden=!s.querySelector('li:not([hidden])'));
+document.querySelector('#none').hidden=!!document.querySelector('.links-list li:not([hidden])')});
+</script>
 </body>
 </html>

@@ -293,3 +293,12 @@
   label.check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); }
   label.check input { width: auto; margin-top: 4px; flex: none; }
   @media (max-width: 520px) { nav .links a.priv { display: none !important; } }
+  .byline, .crumb { color: var(--muted); font-size: .9rem; }
+  .crumb a { color: var(--muted); }
+  .prose pre { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+  .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+  .prose p code, .prose li code { background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 6px; }
+  ul.guides { list-style: none; padding: 0; display: grid; gap: 18px; }
+  ul.guides li { color: var(--muted); }
+  ul.guides a { color: var(--text); }
+  @media (max-width: 520px) { nav .links a.adv { display: none !important; } nav .brand, nav .logo, nav > a:first-child { white-space: nowrap; } }

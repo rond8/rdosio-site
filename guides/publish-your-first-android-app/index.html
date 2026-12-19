@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Publish Your First Android App on Google Play: A Solo Developer&#x27;s Checklist | RD Osio Apps</title>
+<meta name="description" content="From preparing a release build to the privacy policy, store listing, testing requirements and common review problems.">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="canonical" href="https://rdosio.shop/guides/publish-your-first-android-app/">
+<meta property="og:title" content="How to Publish Your First Android App on Google Play: A Solo Developer&#x27;s Checklist">
+<meta property="og:description" content="From preparing a release build to the privacy policy, store listing, testing requirements and common review problems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rdosio.shop/guides/publish-your-first-android-app/">
+<meta property="og:image" content="https://rdosio.shop/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1641709938311639" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/">RD Osio<span>.</span></a>
+    <div class="links"><a class="apps" href="/#apps">Apps</a><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a class="adv" href="/advertise/">Advertise</a><a class="priv" href="/privacy/">Privacy</a></div>
+  </div>
+</nav>
+
+<header class="hero page doc">
+  <div class="wrap">
+    <p class="crumb"><a href="/guides/">Guides</a> / Building Apps</p>
+    <h1>How to Publish Your First Android App on Google Play: A Solo Developer&#x27;s Checklist</h1>
+    <p>From preparing a release build to the privacy policy, store listing, testing requirements and common review problems.</p>
+  </div>
+</header>
+
+<main id="main">
+  <article class="prose">
+    <div class="wrap narrow">
+      <p class="byline">By RD Osio, independent developer and musician, Lipa City, Batangas. Published December 2026. About 3 min read.</p>
+      <p>Publishing an app is more than building it. As an independent developer, I have learned that the paperwork and policies take as long as the code. This checklist covers what to prepare and the mistakes to avoid. Google changes Play Console rules from time to time, so confirm the current requirements in the Play Console help pages.</p>
+      <h2>1. Create your developer account</h2>
+      <p>You need a Google Play developer account, which has a one-time registration fee. Google asks for identity verification, so use accurate personal or business details. Use an email you will keep for years, because it will receive policy notices.</p>
+      <h2>2. Prepare a release build</h2>
+      <ul><li>Set a unique application ID (for example, <code>com.yourname.appname</code>). It cannot be changed after publishing.</li><li>Increase the version code for every upload.</li><li>Build an Android App Bundle (<code>.aab</code>), which is what Google Play requires for new apps.</li><li>Sign the app. Use Play App Signing and keep a secure backup of your upload key. If you lose it, updating the app becomes difficult.</li><li>Meet the current target API level requirement, which Google raises regularly.</li></ul>
+      <p>If your app is a web app wrapped with a tool such as Capacitor, build the web files first, sync them into the Android project, then create the bundle.</p>
+      <h2>3. Write a privacy policy</h2>
+      <p>A privacy policy page on a public URL is required for almost all apps. It must describe what data you collect, how you use it, who you share it with and how users can request deletion. Be accurate. If you use ads, analytics or a backend such as Supabase or Firebase, say so.</p>
+      <h2>4. Complete the Data safety form</h2>
+      <p>In Play Console you declare what data the app collects and shares. Your answers must match your privacy policy and your actual code, including any third-party SDKs. A mismatch is a common reason for rejection.</p>
+      <h2>5. Check your ad and reward rules</h2>
+      <p>If you use Google AdMob, read the program policies. For example, rewarded ads must not be used to give users real money or cash equivalents. Design reward systems with these rules in mind from the start.</p>
+      <h2>6. Prepare your store listing</h2>
+      <ul><li>App name and a short description (concise and honest).</li><li>A full description that explains what the app does and who it is for.</li><li>An icon at the required size.</li><li>Phone screenshots that show real screens, not misleading mockups.</li><li>A feature graphic.</li><li>Contact email and website.</li></ul>
+      <h2>7. Content rating and target audience</h2>
+      <p>Complete the content rating questionnaire honestly. If the app might attract children, read the Families policies carefully, because they add many requirements.</p>
+      <h2>8. Run the required testing</h2>
+      <p>New personal developer accounts may be required to run a closed test with a minimum number of testers for a minimum number of days before applying for production access. At the time of writing, this was a group of testers over about two weeks, but check the current rules in Play Console. Ask friends, classmates and your community to join, and collect feedback.</p>
+      <h2>9. Test before you submit</h2>
+      <p>Test on at least two different real devices and one small screen. Check what happens with no internet, with permissions denied and when the app is put in the background. Fix crashes first, because crash rates affect your visibility.</p>
+      <h2>10. Submit and be patient</h2>
+      <p>Review can take from a few hours to several days. If the app is rejected, read the message carefully, fix the exact issue and resubmit with a clear note. Do not repeat the same upload.</p>
+      <h2>After release</h2>
+      <p>Answer reviews, release small fixes quickly and keep your privacy policy and Data safety form up to date whenever you add features.</p>
+      <h2>Keep reading</h2>
+      <ul><li><a href="/guides/deploy-vite-react-to-github-pages/">How to Deploy a Vite and React App to GitHub Pages with a Custom Domain</a></li><li><a href="/guides/stay-safe-on-anonymous-social-apps/">How to Stay Safe and Respectful on Anonymous Social Apps</a></li><li><a href="/guides/promote-original-music-philippines/">How to Promote Your Original Music as an Independent Artist in the Philippines</a></li></ul>
+    </div>
+  </article>
+</main>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot" aria-label="Footer"><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/advertise/">Advertise</a><a href="/privacy/">Privacy Policy</a><a href="https://apps.rdosio.shop/articles.html">Articles</a></nav>
+    <p>© 2026 RD Osio Apps. Built independently in Lipa City, Batangas, Philippines.</p>
+  </div>
+</footer>
+<script src="/main.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6e865a7d91ad4cf9986dc4b73dcf7799"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

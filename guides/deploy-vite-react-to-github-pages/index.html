@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Deploy a Vite and React App to GitHub Pages with a Custom Domain | RD Osio Apps</title>
+<meta name="description" content="A step-by-step guide to the base path, GitHub Actions workflow, 404 fallback for client-side routing, DNS settings and keeping secrets out of your code.">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="canonical" href="https://rdosio.shop/guides/deploy-vite-react-to-github-pages/">
+<meta property="og:title" content="How to Deploy a Vite and React App to GitHub Pages with a Custom Domain">
+<meta property="og:description" content="A step-by-step guide to the base path, GitHub Actions workflow, 404 fallback for client-side routing, DNS settings and keeping secrets out of your code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rdosio.shop/guides/deploy-vite-react-to-github-pages/">
+<meta property="og:image" content="https://rdosio.shop/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1641709938311639" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/">RD Osio<span>.</span></a>
+    <div class="links"><a class="apps" href="/#apps">Apps</a><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a class="adv" href="/advertise/">Advertise</a><a class="priv" href="/privacy/">Privacy</a></div>
+  </div>
+</nav>
+
+<header class="hero page doc">
+  <div class="wrap">
+    <p class="crumb"><a href="/guides/">Guides</a> / Building Apps</p>
+    <h1>How to Deploy a Vite and React App to GitHub Pages with a Custom Domain</h1>
+    <p>A step-by-step guide to the base path, GitHub Actions workflow, 404 fallback for client-side routing, DNS settings and keeping secrets out of your code.</p>
+  </div>
+</header>
+
+<main id="main">
+  <article class="prose">
+    <div class="wrap narrow">
+      <p class="byline">By RD Osio, independent developer and musician, Lipa City, Batangas. Published December 2026. About 3 min read.</p>
+      <p>GitHub Pages hosts static sites for free, and it works well for a Vite and React app. The deploy usually fails for the same few reasons, so this guide covers the setup and the traps.</p>
+      <h2>1. Understand the base path</h2>
+      <p>If your site lives at <code>https://username.github.io/repo-name/</code>, Vite must know the sub-path. Set it in <code>vite.config.js</code>:</p>
+      <pre><code>export default defineConfig({
+  base: process.env.VITE_BASE || '/',
+})</code></pre>
+      <p>If you use a custom domain at the root, such as <code>https://example.com/</code>, the base is <code>/</code>. If you use the repository address, it is <code>/repo-name/</code>.</p>
+      <h2>2. Make routing work</h2>
+      <p>Pages only serves real files. If you use React Router with browser history, a refresh on <code>/about</code> returns a 404. The simple fix is to copy <code>index.html</code> to <code>404.html</code> after building, so GitHub serves your app for unknown paths and the router takes over. If your app sits under a sub-path, pass <code>basename</code> to the router from <code>import.meta.env.BASE_URL</code>.</p>
+      <h2>3. Add a GitHub Actions workflow</h2>
+      <p>Create <code>.github/workflows/deploy.yml</code>:</p>
+      <pre><code>name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4</code></pre>
+      <h2>4. Switch the Pages source</h2>
+      <p>In the repository, open Settings, then Pages, and set the source to <strong>GitHub Actions</strong>. If it still says "Deploy from a branch", the older automatic job can overwrite your build with the raw source files and you will see a blank page or a wrong version.</p>
+      <h2>5. Add a custom domain</h2>
+      <ol><li>Create a file <code>public/CNAME</code> containing only your domain, such as <code>app.example.com</code>, so it is copied into every build.</li><li>At your DNS provider, add a CNAME record from the subdomain to <code>username.github.io</code>. For an apex domain, use the A records listed in the GitHub documentation.</li><li>In Settings, Pages, enter the domain and turn on <strong>Enforce HTTPS</strong> once the certificate is ready, which can take some time.</li></ol>
+      <h2>6. Watch out for case sensitivity</h2>
+      <p>Your computer may ignore upper and lower case in file names, but the Linux build server does not. An import like <code>./pages/Login</code> will fail if the file is named <code>login.jsx</code>. If the build passes locally but fails on GitHub, check the casing of every import first.</p>
+      <h2>7. Handle environment variables safely</h2>
+      <p>Anything beginning with <code>VITE_</code> is embedded in the public JavaScript. It is visible to everyone, so only put public values there, such as an API URL or a public anon key. <strong>Never</strong> put a secret or service-role key in client code. If you use a backend such as Supabase, protect your data with Row Level Security policies instead of hiding keys.</p>
+      <h2>8. Test the result</h2>
+      <p>After the workflow succeeds, open the site in a private window, refresh on an inner page and check the browser console for failed requests. Check that images and fonts load, because a wrong base path usually breaks them first.</p>
+      <h2>Quick troubleshooting</h2>
+      <ul><li><strong>Blank page:</strong> wrong base path or Pages source not set to GitHub Actions.</li><li><strong>404 on refresh:</strong> missing <code>404.html</code> copy.</li><li><strong>Build fails on GitHub only:</strong> file name casing or a missing dependency in <code>package.json</code>.</li><li><strong>Domain resets after deploy:</strong> the <code>CNAME</code> file is missing from <code>public/</code>.</li></ul>
+      <h2>Keep reading</h2>
+      <ul><li><a href="/guides/publish-your-first-android-app/">How to Publish Your First Android App on Google Play: A Solo Developer&#x27;s Checklist</a></li><li><a href="/guides/stay-safe-on-anonymous-social-apps/">How to Stay Safe and Respectful on Anonymous Social Apps</a></li><li><a href="/guides/webcomic-workflow-for-solo-creators/">A Realistic Webcomic Workflow for Solo Creators</a></li></ul>
+    </div>
+  </article>
+</main>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot" aria-label="Footer"><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/advertise/">Advertise</a><a href="/privacy/">Privacy Policy</a><a href="https://apps.rdosio.shop/articles.html">Articles</a></nav>
+    <p>© 2026 RD Osio Apps. Built independently in Lipa City, Batangas, Philippines.</p>
+  </div>
+</footer>
+<script src="/main.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6e865a7d91ad4cf9986dc4b73dcf7799"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -287,3 +287,9 @@
   @media (max-width: 520px) { nav .links { gap: 14px; } nav .links a { font-size: .86rem; } nav .links a.apps { display: none !important; } }
   footer nav.foot { position: static; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
   #apps .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .prose ol { padding-left: 22px; display: grid; gap: 10px; color: var(--muted); }
+  select { width: 100%; padding: 13px 14px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1rem; }
+  select:focus { border-color: var(--accent); }
+  label.check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); }
+  label.check input { width: auto; margin-top: 4px; flex: none; }
+  @media (max-width: 520px) { nav .links a.priv { display: none !important; } }

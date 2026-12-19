@@ -53,3 +53,23 @@
       seen.observe(el);
     });
   }
+
+  // Advertiser form: builds an email in the visitor's own mail app
+  document.querySelector('#advertise')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const subject = `Ad inquiry: ${d.get('business')}`;
+    const body = [
+      `Name: ${d.get('name')}`,
+      `Email: ${d.get('email')}`,
+      `Business or project: ${d.get('business')}`,
+      `Website or social page: ${d.get('link')}`,
+      `Duration: ${d.get('duration')}`,
+      `Banner image: ${d.get('banner') || 'will send later'}`,
+      '',
+      d.get('message'),
+    ].join('\n');
+    location.href = `mailto:rdostudio2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    e.target.querySelector('.status').textContent =
+      'Check your email app and press send. Nothing opened? Email rdostudio2026@gmail.com directly.';
+  });
